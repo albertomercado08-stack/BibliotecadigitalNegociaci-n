@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Digital</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 6 para Iconos Multidisciplinarios -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Playfair Display (elegancia editorial) e Inter (lectura moderna) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, .legal-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Fondo ejecutivo sutil con textura y degradados ambientales */
+        .bg-executive {
+            background-color: #f1f5f9;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(15, 118, 110, 0.08) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(180, 83, 9, 0.07) 0px, transparent 50%),
+                radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+        }
+
+        /* =========================================================
+           ANIMACIONES DE ICONOS Y FIGURAS EN MOVIMIENTO
+           ========================================================= */
+
+        /* Balanceo suave para el icono izquierdo del encabezado */
+        @keyframes balanceSway {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
+        }
+
+        /* Movimiento complementario para el icono derecho del encabezado */
+        @keyframes gentleFloatTilt {
+            0%, 100% { transform: translateY(0px) rotate(4deg); }
+            50% { transform: translateY(-4px) rotate(-4deg); }
+        }
+
+        /* Flotación orgánica continua para los medallones en alto relieve */
+        @keyframes floatMedallion {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Pulso de halo luminoso detrás de cada medallón */
+        @keyframes pulseHalo {
+            0% { transform: scale(0.95); opacity: 0.55; }
+            70% { transform: scale(1.25); opacity: 0; }
+            100% { transform: scale(1.25); opacity: 0; }
+        }
+
+        /* Entrada elegante escalonada de cada ficha */
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Brillo fluido para la barra superior decorativa */
+        @keyframes shimmerLine {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .animate-balance {
+            animation: balanceSway 4.2s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+
+        .animate-gavel {
+            animation: gentleFloatTilt 4.2s ease-in-out infinite;
+            transform-origin: center center;
+        }
+
+        .shimmer-bar {
+            background: linear-gradient(90deg, #1e3a8a, #b45309, #0f766e, #881337, #1e3a8a);
+            background-size: 200% auto;
+            animation: shimmerLine 8s linear infinite;
+        }
+
+        /* Medallón de icono en alto relieve (efecto 3D táctil) */
+        .icon-relief {
+            box-shadow:
+                0 10px 20px -5px rgba(15, 23, 42, 0.35),
+                inset 0 2px 4px rgba(255, 255, 255, 0.45),
+                inset 0 -4px 8px rgba(0, 0, 0, 0.25);
+            border: 3px solid #ffffff;
+            animation: floatMedallion 4s ease-in-out infinite;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+        }
+
+        .icon-halo {
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            animation: pulseHalo 3.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+            pointer-events: none;
+        }
+
+        /* Ficha ejecutiva con profundidad, color atractivo (vía clases de tema) y respuesta táctil */
+        .card-container {
+            backdrop-filter: blur(8px);
+            border-radius: 18px;
+            box-shadow:
+                0 10px 25px -5px rgba(15, 23, 42, 0.10),
+                0 4px 10px -2px rgba(15, 23, 42, 0.05);
+            border-width: 1.5px;
+            border-style: solid;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            opacity: 0;
+            animation: cardEntrance 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .card-container:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                0 24px 38px -10px rgba(15, 23, 42, 0.18),
+                0 10px 15px -5px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Interacción del icono al pasar el cursor sobre la tarjeta */
+        .card-container:hover .icon-relief {
+            animation-play-state: paused;
+            transform: translateY(-4px) scale(1.12) rotate(6deg);
+            box-shadow:
+                0 16px 26px -4px rgba(15, 23, 42, 0.42),
+                inset 0 3px 6px rgba(255, 255, 255, 0.55),
+                inset 0 -4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon-inner {
+            transition: transform 0.3s ease;
+        }
+
+        .card-container:hover .icon-inner {
+            transform: scale(1.1);
+        }
+
+        /* Ajuste seguro para títulos extensos o con guiones bajos */
+        .doc-title {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        /* Efecto de destello sutil al pasar el cursor sobre el botón de Drive */
+        .btn-drive-shine {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-drive-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transition: left 0.55s ease;
+        }
+
+        .btn-drive-shine:hover::after {
+            left: 130%;
+        }
+    </style>
+</head>
+<body class="bg-executive min-h-screen flex flex-col text-slate-800">
+
+    <!-- Barra superior decorativa animada -->
+    <div class="h-1.5 w-full shimmer-bar"></div>
+
+    <!-- Encabezado Ejecutivo -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm py-7 sticky top-0 z-50 border-b border-slate-200/80">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center items-center gap-4 sm:gap-6 mb-2">
+                <div class="w-12 h-12 rounded-xl bg-indigo-950/5 border border-indigo-900/15 flex items-center justify-center shadow-inner">
+                    <i class="fas fa-book-open-reader text-2xl sm:text-3xl text-indigo-900 animate-balance"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-wider uppercase">
+                        BIBLIOTECA DIGITAL
+                    </h1>
+                    <div class="h-0.5 w-28 sm:w-40 mx-auto mt-1.5 rounded-full bg-gradient-to-r from-transparent via-amber-600 to-transparent"></div>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-indigo-950/5 border border-indigo-900/15 flex items-center justify-center shadow-inner">
+                    <i class="fas fa-handshake-angle text-2xl sm:text-3xl text-indigo-900 animate-gavel"></i>
+                </div>
+            </div>
+            <p class="text-slate-500 mt-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em]">
+                REPOSITORIO DE LECTURA
+            </p>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal de Fichas -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-14 flex-grow">
+        <div id="docs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14">
+            <!-- Las fichas interactivas se generarán aquí dinámicamente -->
+        </div>
+    </main>
+
+    <!-- Pie de Página Institucional -->
+    <footer class="bg-slate-900 text-white py-9 mt-10 border-t-4 border-amber-700/80 relative overflow-hidden">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <p class="text-base sm:text-lg font-light tracking-wide text-slate-100">
+                2026 DERECHOS DE AUTOR - M.Sc. Alberto Mercado Carrasco
+            </p>
+            <p class="text-xs text-slate-400 mt-2 uppercase tracking-[0.2em]">
+                Todos los derechos reservados
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // BASE DE DATOS DE DOCUMENTOS (16 Enlaces Drive Exactos e Iconos Variados)
+        // =========================================================================
+        const documentos = [
+            {
+                numero: "1",
+                nombre: "CEJA_Mecanismos_Alternativos_de_Resolucion_de_Conflictos",
+                url: "https://drive.google.com/file/d/1lJJdw6AOzjaW_K2p2-tStAsNTIKf_IIU/view?usp=sharing",
+                icono: "fa-gears"
+            },
+            {
+                numero: "2",
+                nombre: "Conflictividad en Bolivia",
+                url: "https://drive.google.com/file/d/1jqIrv8p6eye9DgtQaz2XeMm6LNnqLIUD/view?usp=sharing",
+                icono: "fa-map-location-dot"
+            },
+            {
+                numero: "3",
+                nombre: "Conflictos socioambientales",
+                url: "https://drive.google.com/file/d/1vweiBlc5kNwb6IuC6z-mGKH9X8jVhx7r/view?usp=sharing",
+                icono: "fa-seedling"
+            },
+            {
+                numero: "4",
+                nombre: "Folberg_y_Taylor_Mediación,_resolución_de_conflictos_sin_litigio",
+                url: "https://drive.google.com/file/d/1RdVp5pnzf6qLoT-aCj44usUIXIiQQf4Y/view?usp=sharing",
+                icono: "fa-people-arrows"
+            },
+            {
+                numero: "5",
+                nombre: "Gamboa_Introduccion_a_los_Metodos_Alternos_de_Solucion_de_Controversias",
+                url: "https://drive.google.com/file/d/1-Rr3jig6zWI_G-CaBTLPrf3L7INfOCKx/view?usp=sharing",
+                icono: "fa-route"
+            },
+            {
+                numero: "6",
+                nombre: "Gorjon - Metodos Alternativos de Solucion de Conflictos",
+                url: "https://drive.google.com/file/d/1IyRHaJz5Jqvr8PmTrp2l3HRTsgYgIlGx/view?usp=sharing",
+                icono: "fa-puzzle-piece"
+            },
+            {
+                numero: "7",
+                nombre: "La gobernanza ambiental global a la luz del modelo colaborativointegrativo de negociación",
+                url: "https://drive.google.com/file/d/1bM2W4hi2n-WVGq-F3TGW2FNwVYY-Uth6/view?usp=sharing",
+                icono: "fa-earth-americas"
+            },
+            {
+                numero: "8",
+                nombre: "LOS CONFLICTOS Y LAS FORMAS DE SOLUCIÓN DE CONFLICTOS",
+                url: "https://drive.google.com/file/d/1KiVeGmqDks9kZCp8xqAzOfGBHwVeDRbo/view?usp=sharing",
+                icono: "fa-diagram-project"
+            },
+            {
+                numero: "9",
+                nombre: "Manual de formación en negociación",
+                url: "https://drive.google.com/file/d/1LbOYvofed-1rnU6LY6MtaAmvqYw8_Qc6/view?usp=sharing",
+                icono: "fa-chalkboard-user"
+            },
+            {
+                numero: "10",
+                nombre: "MANUAL DIALOGO DEMOCRATICO",
+                url: "https://drive.google.com/file/d/1eZ-F3Wov7f9-9uwlOoFZW_EUauiRVAvc/view?usp=sharing",
+                icono: "fa-comments"
+            },
+            {
+                numero: "11",
+                nombre: "Manual preventivo de resolución de controversias",
+                url: "https://drive.google.com/file/d/1Y2pTyH0TP7ZTM4tWA6gd0gw9nrfPxzTf/view?usp=sharing",
+                icono: "fa-shield-heart"
+            },
+            {
+                numero: "12",
+                nombre: "Medios Alternativos de Resolución de Controversias Dcho. Indígena",
+                url: "https://drive.google.com/file/d/1gsSoV7ttMacrL5TeOoWT0EiKHL-l2Fwg/view?usp=sharing",
+                icono: "fa-scale-balanced"
+            },
+            {
+                numero: "13",
+                nombre: "Método Harvard de Negociación",
+                url: "https://drive.google.com/file/d/1_3X5J-cTpEEvormyQ0a2_n2uZBLuEuOI/view?usp=sharing",
+                icono: "fa-chess"
+            },
+            {
+                numero: "14",
+                nombre: "Resolución negociada en America Latina",
+                url: "https://drive.google.com/file/d/1eqJUjCIMaqO7QP3M56mDCDlguUWG4nG1/view?usp=sharing",
+                icono: "fa-globe"
+            },
+            {
+                numero: "15",
+                nombre: "Técnicas de Conflicto",
+                url: "https://drive.google.com/file/d/1zQCrmOLzkwE-rrxxMWsXWslAgdfvNq7B/view?usp=sharing",
+                icono: "fa-toolbox"
+            },
+            {
+                numero: "16",
+                nombre: "Teoría del conflicto y mecanismos de solución",
+                url: "https://drive.google.com/file/d/1zDxXeshVbT2MeR1lDFXd3PqnwvtMR4w0/view?usp=sharing",
+                icono: "fa-lightbulb"
+            }
+        ];
+
+        // =========================================================================
+        // PALETA EJECUTIVA MODULADA (4 Tonos con Cuadros Coloreados Atractivos)
+        // =========================================================================
+        const themes = [
+            {
+                // Índigo Zafiro
+                cardBg: 'bg-gradient-to-br from-indigo-50 via-white to-blue-100/90',
+                cardBorder: 'border-indigo-300/80 hover:border-indigo-500',
+                orbTop: 'bg-indigo-400/25',
+                orbBottom: 'bg-blue-400/25',
+                watermarkColor: 'text-indigo-900',
+                titleColor: 'text-indigo-950',
+                topBar: 'from-indigo-950 via-blue-700 to-indigo-600',
+                gradient: 'from-indigo-900 via-blue-800 to-indigo-600',
+                halo: 'bg-indigo-500/35',
+                btn: 'bg-gradient-to-r from-indigo-900 to-blue-800 hover:from-indigo-950 hover:to-blue-900',
+                divider: 'from-transparent via-indigo-600 to-transparent',
+                badge: 'bg-indigo-100/90 text-indigo-900 border border-indigo-300/80'
+            },
+            {
+                // Verde Petróleo Ejecutivo (Teal)
+                cardBg: 'bg-gradient-to-br from-teal-50 via-white to-emerald-100/90',
+                cardBorder: 'border-teal-300/80 hover:border-teal-500',
+                orbTop: 'bg-teal-400/25',
+                orbBottom: 'bg-emerald-400/25',
+                watermarkColor: 'text-teal-900',
+                titleColor: 'text-teal-950',
+                topBar: 'from-teal-950 via-teal-700 to-emerald-600',
+                gradient: 'from-teal-900 via-teal-700 to-emerald-600',
+                halo: 'bg-teal-500/35',
+                btn: 'bg-gradient-to-r from-teal-900 to-teal-700 hover:from-teal-950 hover:to-teal-800',
+                divider: 'from-transparent via-teal-600 to-transparent',
+                badge: 'bg-teal-100/90 text-teal-900 border border-teal-300/80'
+            },
+            {
+                // Vino Borgoña Institucional
+                cardBg: 'bg-gradient-to-br from-rose-50 via-white to-red-100/85',
+                cardBorder: 'border-rose-300/80 hover:border-rose-500',
+                orbTop: 'bg-rose-400/25',
+                orbBottom: 'bg-red-400/20',
+                watermarkColor: 'text-rose-900',
+                titleColor: 'text-rose-950',
+                topBar: 'from-rose-950 via-rose-800 to-red-700',
+                gradient: 'from-rose-950 via-rose-800 to-red-700',
+                halo: 'bg-rose-500/35',
+                btn: 'bg-gradient-to-r from-rose-950 to-rose-800 hover:from-black hover:to-rose-900',
+                divider: 'from-transparent via-rose-700 to-transparent',
+                badge: 'bg-rose-100/90 text-rose-900 border border-rose-300/80'
+            },
+            {
+                // Bronce Dorado Institucional
+                cardBg: 'bg-gradient-to-br from-amber-50 via-white to-orange-100/85',
+                cardBorder: 'border-amber-300/85 hover:border-amber-500',
+                orbTop: 'bg-amber-400/30',
+                orbBottom: 'bg-orange-400/20',
+                watermarkColor: 'text-amber-900',
+                titleColor: 'text-amber-950',
+                topBar: 'from-amber-950 via-amber-700 to-yellow-600',
+                gradient: 'from-amber-900 via-amber-700 to-yellow-600',
+                halo: 'bg-amber-500/35',
+                btn: 'bg-gradient-to-r from-amber-900 to-amber-700 hover:from-amber-950 hover:to-amber-800',
+                divider: 'from-transparent via-amber-600 to-transparent',
+                badge: 'bg-amber-100/90 text-amber-950 border border-amber-300/80'
+            }
+        ];
+
+        // =========================================================================
+        // RENDERIZADO DINÁMICO DE FICHAS
+        // =========================================================================
+        function renderDocs() {
+            try {
+                const gridContainer = document.getElementById('docs-grid');
+                if (!gridContainer) return;
+
+                gridContainer.innerHTML = '';
+
+                documentos.forEach((doc, index) => {
+                    const theme = themes[index % themes.length];
+                    const entranceDelay = (index * 0.055).toFixed(2);
+                    const floatDelay = ((index % 4) * 0.75).toFixed(2);
+
+                    const card = document.createElement('article');
+                    card.className = `card-container ${theme.cardBg} ${theme.cardBorder} flex flex-col relative group overflow-visible`;
+                    card.style.animationDelay = `${entranceDelay}s`;
+
+                    card.innerHTML = `
+                        <!-- Capa decorativa interior con destellos cromáticos y marca de agua -->
+                        <div class="absolute inset-0 rounded-[16.5px] overflow-hidden pointer-events-none z-0">
+                            <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full blur-2xl ${theme.orbTop} transition-transform duration-500 group-hover:scale-125"></div>
+                            <div class="absolute -bottom-12 -left-10 w-40 h-40 rounded-full blur-2xl ${theme.orbBottom} transition-transform duration-500 group-hover:scale-125"></div>
+                            <i class="fas ${doc.icono} ${theme.watermarkColor} absolute -bottom-3 -right-3 text-7xl opacity-[0.06] group-hover:opacity-[0.12] transition-all duration-500 transform -rotate-12 group-hover:rotate-0"></i>
+                        </div>
+
+                        <!-- Banda superior degradada -->
+                        <div class="relative z-10 h-2.5 w-full rounded-t-[16.5px] bg-gradient-to-r ${theme.topBar}"></div>
+
+                        <!-- Medallón en Alto Relieve con Halo y Movimiento -->
+                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 z-20">
+                            <div class="relative w-16 h-16">
+                                <span class="icon-halo ${theme.halo}" style="animation-delay: ${floatDelay}s;"></span>
+                                <div class="icon-relief relative w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl bg-gradient-to-br ${theme.gradient}" style="animation-delay: ${floatDelay}s;">
+                                    <i class="fas ${doc.icono} icon-inner"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cuerpo de la Ficha -->
+                        <div class="relative z-10 px-6 pt-12 pb-6 text-center flex-grow flex flex-col justify-between">
+                            <div>
+                                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 ${theme.badge} text-xs font-bold rounded-full mb-4 tracking-widest uppercase shadow-sm">
+                                    <i class="fas fa-file-pdf text-[11px] opacity-80"></i>
+                                    DOC N° ${doc.numero}
+                                </span>
+
+                                <h3 class="doc-title text-base sm:text-lg font-bold ${theme.titleColor} mb-3 legal-font leading-snug min-h-[4.25rem] flex items-center justify-center">
+                                    ${doc.nombre}
+                                </h3>
+
+                                <!-- Separador elegante -->
+                                <div class="w-16 h-0.5 bg-gradient-to-r ${theme.divider} opacity-75 mx-auto my-4 rounded-full"></div>
+                            </div>
+
+                            <!-- Botón de acceso directo a Google Drive -->
+                            <div class="mt-2">
+                                <a href="${doc.url}" target="_blank" rel="noopener noreferrer"
+                                   class="btn-drive-shine ${theme.btn} text-white w-full py-3 px-4 rounded-xl font-semibold text-sm tracking-wide shadow-md hover:shadow-lg flex items-center justify-center gap-2.5 transform transition-all duration-200 active:scale-95">
+                                    <i class="fab fa-google-drive text-lg transition-transform duration-300 group-hover:rotate-12"></i>
+                                    <span>Abrir en Drive</span>
+                                    <i class="fas fa-arrow-up-right-from-square text-xs opacity-75"></i>
+                                </a>
+                            </div>
+                        </div>
+                    `;
+
+                    gridContainer.appendChild(card);
+                });
+            } catch (error) {
+                console.error("Error al renderizar la biblioteca:", error);
+            }
+        }
+
+        // Inicializar al cargar el DOM
+        document.addEventListener('DOMContentLoaded', renderDocs);
+    </script>
+</body>
+</html>
